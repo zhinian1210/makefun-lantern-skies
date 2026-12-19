@@ -1,0 +1,72 @@
+/* Lantern Skies — dawn-coast chrome around the canvas */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #10182e; }
+body {
+  min-height: 100vh; display: grid; place-items: center;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; color: #f6ecd8;
+}
+#stage { position: relative; width: min(1280px, 100vw); }
+#sky {
+  display: block; width: 100%; height: auto; border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08);
+  background: linear-gradient(#2b3a6b, #e8906f);
+}
+#hud {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none;
+}
+#hud[hidden], #touch[hidden], #banner[hidden] { display: none; }
+.gauge {
+  background: rgba(13,20,42,.72); border: 1px solid rgba(255,214,150,.45);
+  border-radius: 10px; padding: 6px 12px; font-variant-numeric: tabular-nums;
+  font-size: 20px; font-weight: 700; letter-spacing: .04em;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35);
+}
+.gauge .label { font-size: 11px; font-weight: 800; color: #ffd696; margin-right: 7px; letter-spacing: .18em; }
+.gauge .unit { font-size: 11px; color: #c9d4f2; margin-left: 4px; }
+#banner {
+  position: absolute; top: 18%; left: 0; right: 0; text-align: center;
+  font-size: clamp(26px, 4.6vw, 52px); font-weight: 900; letter-spacing: .06em;
+  color: #fff3d6; text-shadow: 0 3px 0 rgba(120,50,20,.55), 0 10px 34px rgba(0,0,0,.5);
+  pointer-events: none;
+}
+#panel {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 24px;
+}
+#panel:empty { display: none; }
+.card {
+  max-width: 640px; width: 100%; text-align: center;
+  background: rgba(12,18,40,.82); border: 1px solid rgba(255,214,150,.5);
+  border-radius: 18px; padding: 30px 36px 26px;
+  box-shadow: 0 26px 70px rgba(0,0,0,.6); backdrop-filter: blur(3px);
+}
+.card h1 { margin: 0 0 4px; font-size: clamp(34px, 5.4vw, 56px); letter-spacing: .02em; color: #ffe9bd; }
+.card h2 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 40px); color: #ffe9bd; }
+.card .sub { margin: 0 0 16px; color: #ffd696; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: 13px; }
+.card p { margin: 8px 0; line-height: 1.55; color: #e8e2d2; }
+.card .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+button.pick, button.go {
+  font: inherit; font-weight: 800; cursor: pointer; border-radius: 999px;
+  border: 1px solid rgba(255,214,150,.65); padding: 10px 20px;
+  background: rgba(255,214,150,.12); color: #ffe9bd;
+}
+button.pick[aria-pressed="true"] { background: #ffb65c; color: #3a1e08; border-color: #ffd696; }
+button.go { background: #ff8a4c; color: #2c1404; border-color: #ffc08a; font-size: 18px; padding: 12px 30px; }
+button.pick:hover, button.go:hover { filter: brightness(1.12); }
+button:focus-visible { outline: 3px solid #ffd97a; outline-offset: 2px; }
+.card table { margin: 14px auto 4px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.card td { padding: 3px 16px; text-align: left; color: #e8e2d2; }
+.card td:last-child { text-align: right; font-weight: 800; color: #ffe9bd; }
+#touch {
+  position: absolute; bottom: 44px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 10px;
+}
+#touch button {
+  font: inherit; font-weight: 900; font-size: 20px; width: 62px; height: 62px;
+  border-radius: 50%; border: 1px solid rgba(255,214,150,.6);
+  background: rgba(13,20,42,.66); color: #ffe9bd; touch-action: none;
+}
+#touch button[data-k="boost"] { width: auto; border-radius: 999px; padding: 0 18px; font-size: 14px; letter-spacing: .12em; }
+#keys {
+  text-align: center; padding: 10px 8px 4px; font-size: 13px; color: #9fb0d8; letter-spacing: .04em;
+}

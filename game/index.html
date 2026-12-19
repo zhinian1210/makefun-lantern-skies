@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Skies — Ring Runner of the Dawn Coast</title>
+<meta name="description" content="A complete original flight game: dawn takeoff, lantern rings over a coastal dawn, stars, balloons and storm clouds, then land on the strip. Keyboard, mouse and touch; fully offline.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="800" aria-label="Lantern Skies flight game canvas"></canvas>
+  <div id="hud" hidden>
+    <div class="gauge"><span class="label">ALT</span><span id="g-alt">0</span><span class="unit">m</span></div>
+    <div class="gauge"><span class="label">SPD</span><span id="g-spd">0</span><span class="unit">km/h</span></div>
+    <div class="gauge"><span class="label">HDG</span><span id="g-hdg">090</span><span class="unit">°</span></div>
+    <div class="gauge wide"><span class="label">RINGS</span><span id="g-rings">0/8</span></div>
+    <div class="gauge wide"><span class="label">SCORE</span><span id="g-score">0</span></div>
+    <div class="gauge wide"><span class="label">HULL</span><span id="g-hull">♥♥♥</span></div>
+  </div>
+  <div id="banner" hidden></div>
+  <section id="panel"></section>
+  <div id="touch" hidden>
+    <button data-k="left" aria-label="Bank left">◀</button>
+    <button data-k="up" aria-label="Climb">▲</button>
+    <button data-k="down" aria-label="Descend">▼</button>
+    <button data-k="right" aria-label="Bank right">▶</button>
+    <button data-k="boost" aria-label="Throttle up">BOOST</button>
+  </div>
+  <footer id="keys">←→ bank · ↑↓ climb/dive · Shift throttle · Space lantern flare · P pause · M sound · H help</footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
